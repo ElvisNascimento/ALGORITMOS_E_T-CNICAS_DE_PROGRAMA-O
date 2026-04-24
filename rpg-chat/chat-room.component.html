@@ -1,0 +1,27 @@
+<div class="chat-container">
+  <div class="header">
+    <h3>RPG Chat - Campaign: {{ campaignId }} (Session: {{ sessionId }})</h3>
+    <div class="role-selector">
+      <label>Role: </label>
+      <select [(ngModel)]="selectedRole">
+        <option value="PLAYER">PLAYER</option>
+        <option value="MASTER">MASTER</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="messages-list">
+    <div *ngFor="let msg of messages"
+         [ngClass]="{'msg-master': msg.role === 'MASTER', 'msg-player': msg.role === 'PLAYER'}"
+         class="message-item">
+      <span class="sender">[{{ msg.role }}] {{ msg.sender }}:</span>
+      <span class="content">{{ msg.content }}</span>
+      <span class="time">{{ msg.timestamp | date:'HH:mm' }}</span>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" [(ngModel)]="newMessage" (keyup.enter)="send()" placeholder="Type a message...">
+    <button (click)="send()">Send</button>
+  </div>
+</div>
